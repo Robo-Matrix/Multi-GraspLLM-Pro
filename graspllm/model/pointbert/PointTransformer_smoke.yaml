@@ -1,0 +1,15 @@
+model : {
+  NAME: PointTransformer,
+  trans_dim: 64,
+  depth: 2,
+  drop_path_rate: 0.1,
+  cls_dim: 40,
+  num_heads: 4,
+  group_size: 16,
+  num_group: 32,
+  encoder_dims: 64,
+  point_dims: 3,
+  projection_hidden_layer: 0,
+  use_max_pool: false
+}
+npoints: 8192

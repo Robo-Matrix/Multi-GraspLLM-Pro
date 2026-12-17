@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+.venv-isaac/
+venv/
+env/
+
+# Data, checkpoints, logs, simulation caches
+data/
+outputs/
+pretrained/
+wandb/
+.sim_cache/
+.smoke_tokenizer/
+*.log
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.parquet
+*.tar.gz
+*.npy
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store

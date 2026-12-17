@@ -1,0 +1,5 @@
+# DeepSpeed hostfile (for `deepspeed --hostfile` launcher).
+# One line per node: <hostname-or-ip> slots=<gpus_per_node>
+# Requires passwordless SSH between nodes + pdsh installed.
+node-0 slots=8
+node-1 slots=8
