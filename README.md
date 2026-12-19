@@ -123,6 +123,7 @@ All evaluations are conducted on strictly **decontaminated 500-grasp blind bench
 
 | Model | Seen SOTA SR (Joint) | Unseen SOTA SR (Joint) | Avg SR | Unseen Noisy-2mm | Seen Func (Strict / Soft30) | Unseen Func (Strict / Soft30) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `DexGYS` (5 hand-specific models) | 33.4% (27.8%) | 30.2% (20.8%) | 31.8% | 27.6% | 43.7% / 54.4% | 39.6% / 47.2% |
 | `Point-BERT + Vicuna-7B` | 56.2% (48.0%) | 54.0% (38.5%) | 55.1% | 37.6% | 54.8% / 68.3% | 47.9% / **58.5%** |
 | `Utonia + Qwen3.5-0.8B` ([Weights](https://huggingface.co/RoboMatrix/Multi-GraspLLM-Pro/tree/main/0.8B)) | 58.2% (**50.5%**) | 59.2% (41.8%) | 58.7% | **54.8%** | 55.6% / 69.0% | 47.7% / 57.7% |
 | `Utonia + Qwen3.5-2B` ([Weights](https://huggingface.co/RoboMatrix/Multi-GraspLLM-Pro/tree/main/2B)) | 54.6% (45.6%) | **63.2% (47.8%)** | 58.9% | 52.4% | 56.4% / 67.9% | 50.6% / 58.0% |
@@ -133,6 +134,7 @@ All evaluations are conducted on strictly **decontaminated 500-grasp blind bench
 
 | Configuration | Seen SOTA SR (Joint) | Unseen SOTA SR (Joint) | Avg SR | Avg Raw SR | Seen Func (Strict / Soft30) | Unseen Func (Strict / Soft30) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `DexGYS` (5 hand-specific models) | 30.8% (25.4%) | 30.2% (20.8%) | 30.5% | — | 42.1% / 53.3% | 38.3% / 46.1% |
 | `No-3D Blind` (zero 3D tokens) | 45.4% (37.0%) | 36.2% (23.6%) | 40.8% | 30.9% | 47.5% / 58.4% | 40.1% / 48.6% |
 | `Point-BERT` (Unfrozen) | 48.4% (**40.4%**) | **51.8% (39.2%)** | 50.1% | 40.5% | 51.9% / 62.8% | 40.8% / 50.7% |
 | `Utonia` (Frozen) | 49.4% (**40.4%**) | 50.6% (37.1%) | 50.0% | 39.4% | 50.0% / 59.7% | 42.6% / 51.7% |
@@ -140,7 +142,8 @@ All evaluations are conducted on strictly **decontaminated 500-grasp blind bench
 | `Utonia` (Unfrozen · `FM+AR256`) | **52.4% (40.4%)** | 50.6% (34.3%) | **51.5%** | **43.4%** | 48.3% / **65.1%** | **44.7% / 55.7%** |
 
 > **Key Takeaways:**
-> - **Data Scaling (`mini → pro`)**: Scaling 12× boosts `Utonia + Qwen3.5-2B` Unseen SR by **`+12.6 pp`** (`50.6% → 63.2%`), Unseen Joint Phys+Sem by **`+13.5 pp`** (`34.3% → 47.8%`), Noisy-2mm by **`+7.6 pp`** (`44.8% → 52.4%`), and Unseen Func Strict by **`+5.9 pp`** (`44.7% → 50.6%`).
+> - **Unified Foundation Model vs. Hand-Specific Baselines (`DexGYS`)**: A single unified `Multi-GraspLLM-Pro` model outperforms 5 separate hand-specific `DexGYS` models by **`+21.0 pp`** Avg SR on `mini` (`51.5%` vs `30.5%`) and **`+26.6 to +28.0 pp`** Avg SR on `pro` (`58.4%–59.8%` vs `31.8%`), with **`+27.0 pp`** higher Unseen Joint Phys+Sem (`47.8%` vs `20.8%`) and **`+27.2 pp`** higher Noisy-2mm robustness (`54.8%` vs `27.6%`).
+> - **Data Scaling (`mini → pro`)**: Whereas `DexGYS` saturates across the 12× data jump (`30.5% → 31.8%` Avg SR, `0.0 pp` on Unseen), scaling 12× boosts `Utonia + Qwen3.5-2B` Unseen SR by **`+12.6 pp`** (`50.6% → 63.2%`), Unseen Joint Phys+Sem by **`+13.5 pp`** (`34.3% → 47.8%`), Noisy-2mm by **`+7.6 pp`** (`44.8% → 52.4%`), and Unseen Func Strict by **`+5.9 pp`** (`44.7% → 50.6%`).
 > - **Model Scaling & Backbone Upgrade**: Every `Utonia + Qwen3.5` scale beats `Point-BERT + Vicuna-7B` across Avg SR (`+3.3 to +4.7 pp`), Avg Raw SR (`+3.4 to +5.7 pp`), and 2mm noise robustness (`+8.4 to +17.2 pp`), with `9B` reaching **`60.0%`** Seen SR, **`70.3%`** Seen Func Soft30, and **`59.8%`** Avg SR.
 > - **Component Ablation (`mini`)**: Removing 3D perception collapses Unseen SR to `36.2%` (`23.6%` Joint / `25.8%` Raw); unfreezing `Utonia` with `FM+AR256` achieves the highest Avg SR (`51.5%`), Avg Raw SR (`43.4%`), and Soft30 functional grounding (`65.1% / 55.7%`).
 
