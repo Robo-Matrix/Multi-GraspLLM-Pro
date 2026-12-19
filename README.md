@@ -5,9 +5,10 @@
 ### A Plug-and-Play Multimodal Foundation Framework for Multi-Embodiment Semantic Dexterous Grasping at 16M Scale
 
 <p>
+  <img src="https://img.shields.io/badge/CoRL_2026-Accepted-d97706?style=for-the-badge" alt="CoRL 2026 Accepted" />
   <a href="https://multi-graspllm.github.io/"><img src="https://img.shields.io/badge/Project_Page-Multi--GraspLLM-0f766e?style=for-the-badge" alt="Project Page" /></a>
   <a href="https://arxiv.org/abs/2412.08468"><img src="https://img.shields.io/badge/arXiv-2412.08468-b31b1b?style=for-the-badge" alt="arXiv:2412.08468" /></a>
-  <a href="https://huggingface.co/datasets/lhslhslhs/Multi-GraspSet-16M-pro"><img src="https://img.shields.io/badge/Dataset-Multi--GraspSet--16M--pro-2563eb?style=for-the-badge&logo=huggingface&logoColor=white" alt="Multi-GraspSet-16M-pro" /></a>
+  <a href="https://huggingface.co/datasets/RoboMatrix/Multi-GraspSet-16M-pro"><img src="https://img.shields.io/badge/Dataset-Multi--GraspSet--16M--pro-2563eb?style=for-the-badge&logo=huggingface&logoColor=white" alt="Multi-GraspSet-16M-pro" /></a>
   <a href="https://huggingface.co/lhslhslhs/Multi-GraspLLM-Pro-0.8B"><img src="https://img.shields.io/badge/Model-Pro--0.8B-059669?style=for-the-badge&logo=huggingface&logoColor=white" alt="Multi-GraspLLM-Pro-0.8B" /></a>
   <a href="https://huggingface.co/datasets/LHS-LHS/Multi-GraspSet"><img src="https://img.shields.io/badge/Dataset_v1-Multi--GraspSet-64748b?style=for-the-badge" alt="Multi-GraspSet v1" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-475569?style=for-the-badge" alt="Apache-2.0" /></a>
@@ -36,9 +37,16 @@
 
 ## News
 
+- **`[2026]`** 🎉 **Accepted to CoRL 2026!** Our work **Multi-GraspLLM** has been accepted to the **Conference on Robot Learning (CoRL) 2026**!
 - **`[2026.12]`** **Pretrained Model Release (`0.8B` Live on HuggingFace)**: Released [**`Multi-GraspLLM-Pro-0.8B`**](https://huggingface.co/lhslhslhs/Multi-GraspLLM-Pro-0.8B) (`Utonia` + `Qwen3.5-0.8B` + `12L DiT FM+AR256`), achieving `58.7%` Avg SR and `54.8%` Unseen Noisy-2mm robustness in a compact `2.5 GB` checkpoint.
 - **`[2026.12]`** **Full Training & 5D Evaluation Codebase Open-Sourced**: Modular **Multi-GraspLLM-Pro** framework supporting plug-and-play 3D encoders (`Utonia`, `Point-BERT`), LLM backbones (`Qwen3.5-0.8B / 2B / 4B / 9B`, `Vicuna-7B`), hybrid `FM + AR256` action generation, native HuggingFace Parquet loading, pure point-cloud **Best-of-12 Consensus-Medoid** test-time guidance, and headless **Isaac Sim 6.2** multi-node evaluation.
-- **`[2026.12]`** **Full 16.64M Dataset Live on HuggingFace**: Released [**`Multi-GraspSet-16M-pro`**](https://huggingface.co/datasets/lhslhslhs/Multi-GraspSet-16M-pro) (`59,532` pro objects · `16.03M` verified grasps + `mini` 5K-object split + strictly decontaminated `eval_seen` / `eval_unseen` benchmarks + `8192×3` fp16 metric point clouds + direct per-point part labels).
+- **`[2026.12]`** **Full 16.64M Dataset Live on HuggingFace**: Released [**`Multi-GraspSet-16M-pro`**](https://huggingface.co/datasets/RoboMatrix/Multi-GraspSet-16M-pro) (`59,532` pro objects · `16.03M` verified grasps + `mini` 5K-object split + strictly decontaminated `eval_seen` / `eval_unseen` benchmarks + `8192×3` fp16 metric point clouds + direct per-point part labels).
+
+> [!NOTE]
+> **Relationship to the CoRL 2026 Paper (`arXiv:2412.08468`)**: **Multi-GraspLLM-Pro** and **Multi-GraspSet-16M-pro** represent a **post-paper next-generation open-source upgrade** with intentional technical differences from the original CoRL 2026 paper version (`Multi-GraspSet v1`):
+> - **Data & Physics**: Scaled `>30×` from `2.1K` objects / `500K` grasps (`v1`) to **`61,470` objects / `16.64M` Isaac Sim 6.2-verified grasps** with strict cross-split decontamination and 3-variant natural-language paraphrases (`[v0, v1, v2]`).
+> - **Architecture & Inference**: Upgraded from the paper's `Point-BERT + Vicuna-7B + discrete grasp bin tokens` to a modular **`Utonia` (PTv3) + `Qwen3.5 (0.8B–9B)` + 12-layer DiT Flow-Matching (with auxiliary `AR256` supervision)** architecture and pure point-cloud **Best-of-12 Consensus-Medoid** test-time guidance (while keeping `Point-BERT` and `Vicuna-7B` supported as swappable options).
+> - **Benchmarks**: Metrics reported in this repository are evaluated on the new decontaminated Clean-500 Isaac Sim 6.2 suite and are not directly comparable to the original paper tables.
 
 ---
 
