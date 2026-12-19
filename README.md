@@ -9,7 +9,7 @@
   <a href="https://multi-graspllm.github.io/"><img src="https://img.shields.io/badge/Project_Page-Multi--GraspLLM-0f766e?style=for-the-badge" alt="Project Page" /></a>
   <a href="https://arxiv.org/abs/2412.08468"><img src="https://img.shields.io/badge/arXiv-2412.08468-b31b1b?style=for-the-badge" alt="arXiv:2412.08468" /></a>
   <a href="https://huggingface.co/datasets/RoboMatrix/Multi-GraspSet-16M-pro"><img src="https://img.shields.io/badge/Dataset-Multi--GraspSet--16M--pro-2563eb?style=for-the-badge&logo=huggingface&logoColor=white" alt="Multi-GraspSet-16M-pro" /></a>
-  <a href="https://huggingface.co/lhslhslhs/Multi-GraspLLM-Pro-0.8B"><img src="https://img.shields.io/badge/Model-Pro--0.8B-059669?style=for-the-badge&logo=huggingface&logoColor=white" alt="Multi-GraspLLM-Pro-0.8B" /></a>
+  <a href="https://huggingface.co/lhslhslhs/Multi-GraspLLM-Pro"><img src="https://img.shields.io/badge/Models-0.8B--9B-059669?style=for-the-badge&logo=huggingface&logoColor=white" alt="Multi-GraspLLM-Pro Models" /></a>
   <a href="https://huggingface.co/datasets/LHS-LHS/Multi-GraspSet"><img src="https://img.shields.io/badge/Dataset_v1-Multi--GraspSet-64748b?style=for-the-badge" alt="Multi-GraspSet v1" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-475569?style=for-the-badge" alt="Apache-2.0" /></a>
 </p>
@@ -38,7 +38,7 @@
 ## News
 
 - **`[2026]`** 🎉 **Accepted to CoRL 2026!** Our work **Multi-GraspLLM** has been accepted to the **Conference on Robot Learning (CoRL) 2026**!
-- **`[2026.12]`** **Pretrained Model Release (`0.8B` Live on HuggingFace)**: Released [**`Multi-GraspLLM-Pro-0.8B`**](https://huggingface.co/lhslhslhs/Multi-GraspLLM-Pro-0.8B) (`Utonia` + `Qwen3.5-0.8B` + `12L DiT FM+AR256`), achieving `58.7%` Avg SR and `54.8%` Unseen Noisy-2mm robustness in a compact `2.5 GB` checkpoint.
+- **`[2026.12]`** **Pretrained Model Family (`0.8B / 2B / 4B / 9B`) on HuggingFace**: Released all four parameter scales in one unified repository [**`Multi-GraspLLM-Pro`**](https://huggingface.co/lhslhslhs/Multi-GraspLLM-Pro) (`Utonia + Qwen3.5 + 12L DiT FM+AR256`).
 - **`[2026.12]`** **Full Training & 5D Evaluation Codebase Open-Sourced**: Modular **Multi-GraspLLM-Pro** framework supporting plug-and-play 3D encoders (`Utonia`, `Point-BERT`), LLM backbones (`Qwen3.5-0.8B / 2B / 4B / 9B`, `Vicuna-7B`), hybrid `FM + AR256` action generation, native HuggingFace Parquet loading, pure point-cloud **Best-of-12 Consensus-Medoid** test-time guidance, and headless **Isaac Sim 6.2** multi-node evaluation.
 - **`[2026.12]`** **Full 16.64M Dataset Live on HuggingFace**: Released [**`Multi-GraspSet-16M-pro`**](https://huggingface.co/datasets/RoboMatrix/Multi-GraspSet-16M-pro) (`59,532` pro objects · `16.03M` verified grasps + `mini` 5K-object split + strictly decontaminated `eval_seen` / `eval_unseen` benchmarks + `8192×3` fp16 metric point clouds + direct per-point part labels).
 
@@ -124,10 +124,10 @@ All evaluations are conducted on strictly **decontaminated 500-grasp blind bench
 | Model | Seen SOTA SR (Joint) | Unseen SOTA SR (Joint) | Avg SR | Unseen Noisy-2mm | Seen Func (Strict / Soft30) | Unseen Func (Strict / Soft30) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `Point-BERT + Vicuna-7B` | 56.2% (48.0%) | 54.0% (38.5%) | 55.1% | 37.6% | 54.8% / 68.3% | 47.9% / **58.5%** |
-| `Utonia + Qwen3.5-0.8B` ([Weights](https://huggingface.co/lhslhslhs/Multi-GraspLLM-Pro-0.8B)) | 58.2% (**50.5%**) | 59.2% (41.8%) | 58.7% | **54.8%** | 55.6% / 69.0% | 47.7% / 57.7% |
-| `Utonia + Qwen3.5-2B` | 54.6% (45.6%) | **63.2% (47.8%)** | 58.9% | 52.4% | 56.4% / 67.9% | 50.6% / 58.0% |
-| `Utonia + Qwen3.5-4B` | 57.2% (47.8%) | 59.6% (47.0%) | 58.4% | 46.0% | 55.5% / 66.6% | **50.8%** / 58.4% |
-| `Utonia + Qwen3.5-9B` | **60.0%** (47.8%) | 59.6% (45.6%) | **59.8%** | 51.2% | **56.6% / 70.3%** | 46.6% / 57.5% |
+| `Utonia + Qwen3.5-0.8B` ([Weights](https://huggingface.co/lhslhslhs/Multi-GraspLLM-Pro/tree/main/0.8B)) | 58.2% (**50.5%**) | 59.2% (41.8%) | 58.7% | **54.8%** | 55.6% / 69.0% | 47.7% / 57.7% |
+| `Utonia + Qwen3.5-2B` ([Weights](https://huggingface.co/lhslhslhs/Multi-GraspLLM-Pro/tree/main/2B)) | 54.6% (45.6%) | **63.2% (47.8%)** | 58.9% | 52.4% | 56.4% / 67.9% | 50.6% / 58.0% |
+| `Utonia + Qwen3.5-4B` ([Weights](https://huggingface.co/lhslhslhs/Multi-GraspLLM-Pro/tree/main/4B)) | 57.2% (47.8%) | 59.6% (47.0%) | 58.4% | 46.0% | 55.5% / 66.6% | **50.8%** / 58.4% |
+| `Utonia + Qwen3.5-9B` ([Weights](https://huggingface.co/lhslhslhs/Multi-GraspLLM-Pro/tree/main/9B)) | **60.0%** (47.8%) | 59.6% (45.6%) | **59.8%** | 51.2% | **56.6% / 70.3%** | 46.6% / 57.5% |
 
 ### 2. Controlled Component Ablations on `mini` (`5K` Objects · `1.37M` Grasps, `Qwen3.5-2B`)
 

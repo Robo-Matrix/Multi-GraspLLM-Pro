@@ -83,7 +83,8 @@ if [ "${NNODES}" -gt 1 ]; then
     export NCCL_SOCKET_IFNAME="${NCCL_SOCKET_IFNAME:-eth0}"
     export GLOO_SOCKET_IFNAME="${GLOO_SOCKET_IFNAME:-eth0}"
     export NCCL_IB_DISABLE="${NCCL_IB_DISABLE:-0}"
-    export NCCL_IB_HCA="${NCCL_IB_HCA:-mlx5_0:1,mlx5_1:1,mlx5_2:1,mlx5_3:1,mlx5_4:1,mlx5_5:1,mlx5_6:1,mlx5_7:1}"
+    # Set NCCL_IB_HCA externally if your cluster uses InfiniBand RDMA
+    if [ -n "${NCCL_IB_HCA:-}" ]; then export NCCL_IB_HCA; fi
     export NCCL_NET_GDR_LEVEL="${NCCL_NET_GDR_LEVEL:-5}"
     export NCCL_P2P_LEVEL="${NCCL_P2P_LEVEL:-NVL}"
     export NCCL_NVLS_ENABLE="${NCCL_NVLS_ENABLE:-1}"
