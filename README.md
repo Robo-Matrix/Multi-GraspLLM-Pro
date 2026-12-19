@@ -43,10 +43,7 @@
 - **`[2026.12]`** **Full 16.64M Dataset Live on HuggingFace**: Released [**`Multi-GraspSet-16M-pro`**](https://huggingface.co/datasets/RoboMatrix/Multi-GraspSet-16M-pro) (`59,532` pro objects · `16.03M` verified grasps + `mini` 5K-object split + strictly decontaminated `eval_seen` / `eval_unseen` benchmarks + `8192×3` fp16 metric point clouds + direct per-point part labels).
 
 > [!NOTE]
-> **Relationship to the CoRL 2026 Paper (`arXiv:2412.08468`)**: **Multi-GraspLLM-Pro** and **Multi-GraspSet-16M-pro** represent a **post-paper next-generation open-source upgrade** with intentional technical differences from the original CoRL 2026 paper version (`Multi-GraspSet v1`):
-> - **Data & Physics**: Scaled `>30×` from `2.1K` objects / `500K` grasps (`v1`) to **`61,470` objects / `16.64M` Isaac Sim 6.2-verified grasps** with strict cross-split decontamination and 3-variant natural-language paraphrases (`[v0, v1, v2]`).
-> - **Architecture & Inference**: Upgraded from the paper's `Point-BERT + Vicuna-7B + discrete grasp bin tokens` to a modular **`Utonia` (PTv3) + `Qwen3.5 (0.8B–9B)` + 12-layer DiT Flow-Matching (with auxiliary `AR256` supervision)** architecture and pure point-cloud **Best-of-12 Consensus-Medoid** test-time guidance (while keeping `Point-BERT` and `Vicuna-7B` supported as swappable options).
-> - **Benchmarks**: Metrics reported in this repository are evaluated on the new decontaminated Clean-500 Isaac Sim 6.2 suite and are not directly comparable to the original paper tables.
+> **Multi-GraspLLM-Pro** and **Multi-GraspSet-16M-pro** are a post-paper open-source upgrade beyond the CoRL 2026 paper (`arXiv:2412.08468`), with updated dataset scale, model architecture, and evaluation protocol; implementation details and reported numbers differ from the original paper.
 
 ---
 
