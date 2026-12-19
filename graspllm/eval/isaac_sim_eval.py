@@ -907,7 +907,7 @@ def main():
     ap.add_argument("--gpus", type=int, nargs="+", default=None,
                     help="GPU IDs to distribute parallel workers across (e.g. --gpus 0 1)")
     ap.add_argument("--num_workers", type=int, default=1,
-                    help="Number of parallel Isaac Sim headless worker processes (e.g. 4 on 2xH200)")
+                    help="Number of parallel Isaac Sim headless worker processes (e.g. 4-16 per node)")
     ap.add_argument("--carb_threads", type=int, default=0,
                     help="Override Carb/TBB thread count per worker (0=auto: 8 if num_workers>1 else 16)")
     ap.add_argument("--no_early_exit", action="store_true",

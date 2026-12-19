@@ -52,7 +52,7 @@
 - **30× Larger Physically-Verified Benchmark ([Multi-GraspSet-16M-pro](https://huggingface.co/datasets/lhslhslhs/Multi-GraspSet-16M-pro))**: Scales from `2.1K` objects / `500K` grasps (v1) to **`61,470` objects / `16.64M` Isaac Sim 6.2-verified grasps** across 5 robotic hands, with 3-granularity instructions (`HIGH` / `MID` / `LOW`), deterministic 3-variant natural-language paraphrases (`[v0, v1, v2]`), and strict zero-leakage decontamination manifests.
 - **Plug-and-Play Modularity**: Hot-swap **3D Encoders** (`Utonia` PTv3 / `Point-BERT` / `Blind-No-3D`), **LLM Backbones** (`Qwen3.5-0.8B → 9B`, `Vicuna-7B`), **Action Heads** (`12L DiT Flow-Matching + AR256` / `Pure-FM`), and **Inference Guidance** via clean flags — without rewriting training loops.
 - **100% Pure Point-Cloud SOTA Inference (Zero Object Mesh Needed)**: Single-forward LLM semantic prefill + parallel **Best-of-12** ODE rollouts + **Consensus-Medoid** part-preservation gating (`3.5 cm`) + **Hand-Centric Convex-Hull Analytical SDF** selection + 10-step joint-bounded harmless polish.
-- **Production Multi-Node Scaling & 5D Evaluation**: Battle-tested across `64×H200` GPUs with **FlashAttention-2**, **DeepSpeed ZeRO-2 (`bf16`)**, non-reentrant gradient checkpointing, worker-safe epoch prompt rotation, and a distributed 5-dimensional benchmark suite (**Physics SR**, **Joint Phys+Sem Soft30**, **Noisy-2mm Robustness**, **Instruction Granularity**, and **Counterfactual Multi-Part Functional Accuracy**).
+- **Production Multi-Node Scaling & 5D Evaluation**: Built for multi-node distributed training with **FlashAttention-2**, **DeepSpeed ZeRO-2 (`bf16`)**, non-reentrant gradient checkpointing, worker-safe epoch prompt rotation, and a distributed 5-dimensional benchmark suite (**Physics SR**, **Joint Phys+Sem Soft30**, **Noisy-2mm Robustness**, **Instruction Granularity**, and **Counterfactual Multi-Part Functional Accuracy**).
 
 ---
 
@@ -149,7 +149,7 @@ All evaluations are conducted on strictly **decontaminated 500-grasp blind bench
 ## Installation
 
 ```bash
-git clone https://github.com/a1885199500-lgtm/Multi-GraspLLM-Pro.git
+git clone https://github.com/Robo-Matrix/Multi-GraspLLM-Pro.git
 cd Multi-GraspLLM-Pro
 
 # Create a Python 3.10–3.12 virtual environment
@@ -182,17 +182,17 @@ python scripts/prepare_hf_dataset.py --split pro --out_dir ./data/Multi-GraspSet
 ### 2. Two-Stage Training (Single-Node or Multi-Node)
 
 ```bash
-# Example A: Utonia + Qwen3.5-2B (FM+AR256) on 8 GPUs (mini split)
+# Example A: Utonia + Qwen3.5-2B (FM+AR256) single-node (mini split)
 GPUS=8 POINT_BACKBONE=utonia USE_AR_POSE_BINS=True \
 bash scripts/train_qwen3_5.sh \
     Qwen/Qwen3.5-2B "" \
     ./data/Multi-GraspSet-16M-pro/mini \
     ./outputs/utonia_qwen3_5_2b_mini
 
-# Example B: Utonia + Qwen3.5-9B with FlashAttention-2 + Gradient Checkpointing (32 GPUs, pro split)
+# Example B: Utonia + Qwen3.5-9B with FlashAttention-2 + Gradient Checkpointing (multi-node, pro split)
 NNODES=4 NODE_RANK=$RANK MASTER_ADDR=$MASTER_ADDR NPROC_PER_NODE=8 \
 PER_DEVICE_BS=16 GRAD_ACCUM=1 GRADIENT_CHECKPOINTING=True \
-POINT_BACKBONE=utonia USE_AR_POSE_BINS=True STAGE2_EPOCHS=2 \
+POINT_BACKBONE=utonia USE_AR_POSE_BINS=True \
 bash scripts/train_qwen3_5.sh \
     Qwen/Qwen3.5-9B "" \
     ./data/Multi-GraspSet-16M-pro/pro \

@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""32/64-GPU Multi-Node Parallel 5-Dimensional Evaluation Suite for Multi-GraspLLM-Pro.
+"""Multi-Node Parallel 5-Dimensional Evaluation Suite for Multi-GraspLLM-Pro.
 
-Uses ALL available nodes (e.g. 4 nodes = 32xH200 on a single cluster, or 8 nodes = 64xH200
-across both Pool 1 clusters!) with zero idle GPUs:
-  - Stage 1 (~3 min): Distributes all inference + geometry + 4-tier FuncAcc jobs across
-    all (N * 8) GPUs simultaneously (1 dedicated GPU per benchmark, zero stragglers).
-  - Stage 2 (~5-8 min): Distributes Isaac Sim 6.2 (paper_3dir, 16 workers/node) in parallel
-    across all N nodes simultaneously (4 nodes = 64 Isaac workers; 8 nodes = 128 workers!).
-  - Stage 3 (~15 sec): Runs Joint Physical-Semantic evaluation (`eval_joint_phys_sem.py`)
-    in parallel on every Isaac result and compiles a 5-dimensional EVAL_SUMMARY.md +
-    eval_summary.json (100% compatible with route_a_overnight_runner.py).
+Distributes evaluation across all available GPU nodes:
+  - Stage 1: Distributes inference + geometry + 4-tier FuncAcc jobs across all GPUs
+    simultaneously (1 dedicated GPU per benchmark).
+  - Stage 2: Distributes headless Isaac Sim 6.2 (paper_3dir) physics simulation in
+    parallel across all nodes.
+  - Stage 3: Runs Joint Physical-Semantic evaluation (`eval_joint_phys_sem.py`) in
+    parallel on every Isaac result and compiles a 5-dimensional EVAL_SUMMARY.md +
+    eval_summary.json.
 
 Resume-safe by default (--skip_existing): skips any completed preds / isaac / func JSON.
 """
