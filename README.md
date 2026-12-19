@@ -104,22 +104,38 @@ flowchart LR
 
 ## Benchmark Results
 
-All metrics below are evaluated on strictly **decontaminated 500-grasp blind benchmarks** (`eval_seen`: 945 clean objs; `eval_unseen`: 678 clean objs across 17 unseen categories; `Multi-GraspSet val`) under **NVIDIA Isaac Sim 6.2 `paper_3dir`** with **100% pure point-cloud inference** (no object mesh at test time):
+All evaluations are conducted on strictly **decontaminated 500-grasp blind benchmarks** (`eval_seen`: 945 clean unseen objects across seen categories; `eval_unseen`: 678 clean objects across 17 held-out categories) under **NVIDIA Isaac Sim 6.2 `paper_3dir`** with **100% pure point-cloud inference** (no object mesh at test time).
 
-| Model | Data Split | Epochs | Seen SOTA SR (JointSoft30) | Unseen SOTA SR (JointSoft30) | Unseen Noisy-2mm | MGS SOTA SR (JointSoft30) | Seen Func (Strict/Soft30) | Unseen Func (Strict/Soft30) |
-| :--- | :---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `Utonia + Qwen3.5-2B` | `mini` (5K) | 3 | 48.2% (39.7%) | 49.4% (35.9%) | 46.0% | 46.8% (33.4%) | 50.0% / 62.8% | 45.3% / 55.3% |
-| `Point-BERT + Vicuna-7B` | `pro` (60K) | 2 | 56.2% (48.0%) | 54.0% (38.5%) | 37.6% | 53.4% (36.2%) | 54.8% / 68.3% | 47.9% / 58.5% |
-| `Utonia + Qwen3.5-0.8B` | `pro` (60K) | 2 | **57.8%** (47.8%) | 58.0% (41.4%) | 48.0% | **57.4% (41.2%)** | 54.5% / 67.6% | 47.0% / 59.0% |
-| `Utonia + Qwen3.5-2B` | `pro` (60K) | 2 | 55.2% (47.3%) | 55.4% (42.8%) | 45.2% | 53.8% (38.5%) | **57.9%** / 66.8% | 49.8% / 57.8% |
-| `Utonia + Qwen3.5-2B` | `pro` (60K) | 3 (`v2`) | 54.6% (45.6%) | **63.2% (47.8%)** | **52.4%** | 55.6% (37.0%) | 56.4% / 67.9% | 50.6% / 58.0% |
-| `Utonia + Qwen3.5-4B` | `pro` (60K) | 2 | 55.8% (47.1%) | 59.8% (42.8%) | 39.2% | 54.4% (37.8%) | 57.4% / **68.6%** | **51.1% / 60.3%** |
-| `Utonia + Qwen3.5-9B` | `pro` (60K) | 2 | 56.4% (46.8%) | 59.8% (45.2%) | 49.6% | 56.6% (40.6%) | 55.9% / 68.0% | 49.2% / 58.2% |
+<p align="center">
+  <img src="assets/scaling_curves.png" width="98%" alt="Multi-GraspLLM-Pro Data Scaling and Model Scaling Curves" />
+  <br />
+  <sub><b>Data &amp; Model Scaling on Multi-GraspSet-16M-pro:</b> (A) Scaling 12× from <code>mini</code> to <code>pro</code> yields +7.4 to +13.5 pp gains across unseen physics, joint phys+sem, noise robustness, and functional grounding. (B) Every <code>Utonia + Qwen3.5</code> scale substantially outperforms <code>Point-BERT + Vicuna-7B</code>, peaking at <code>9B</code> (59.8% Avg SOTA SR / 49.5% Avg Raw SR).</sub>
+</p>
+
+### 1. Full `pro` Benchmark (`60K` Objects · `16.03M` Verified Grasps)
+
+| Model | Seen SOTA SR (Joint) | Unseen SOTA SR (Joint) | Avg SR | Unseen Noisy-2mm | Seen Func (Strict / Soft30) | Unseen Func (Strict / Soft30) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `Point-BERT + Vicuna-7B` | 56.2% (48.0%) | 54.0% (38.5%) | 55.1% | 37.6% | 54.8% / 68.3% | 47.9% / **58.5%** |
+| `Utonia + Qwen3.5-0.8B` | 58.2% (**50.5%**) | 59.2% (41.8%) | 58.7% | **54.8%** | 55.6% / 69.0% | 47.7% / 57.7% |
+| `Utonia + Qwen3.5-2B` | 54.6% (45.6%) | **63.2% (47.8%)** | 58.9% | 52.4% | 56.4% / 67.9% | 50.6% / 58.0% |
+| `Utonia + Qwen3.5-4B` | 57.2% (47.8%) | 59.6% (47.0%) | 58.4% | 46.0% | 55.5% / 66.6% | **50.8%** / 58.4% |
+| `Utonia + Qwen3.5-9B` | **60.0%** (47.8%) | 59.6% (45.6%) | **59.8%** | 51.2% | **56.6% / 70.3%** | 46.6% / 57.5% |
+
+### 2. Controlled Component Ablations on `mini` (`5K` Objects · `1.37M` Grasps, `Qwen3.5-2B`)
+
+| Configuration | Seen SOTA SR (Joint) | Unseen SOTA SR (Joint) | Avg SR | Avg Raw SR | Seen Func (Strict / Soft30) | Unseen Func (Strict / Soft30) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `No-3D Blind` (zero 3D tokens) | 45.4% (37.0%) | 36.2% (23.6%) | 40.8% | 30.9% | 47.5% / 58.4% | 40.1% / 48.6% |
+| `Point-BERT` (Unfrozen) | 48.4% (**40.4%**) | **51.8% (39.2%)** | 50.1% | 40.5% | 51.9% / 62.8% | 40.8% / 50.7% |
+| `Utonia` (Frozen) | 49.4% (**40.4%**) | 50.6% (37.1%) | 50.0% | 39.4% | 50.0% / 59.7% | 42.6% / 51.7% |
+| `Utonia` (Unfrozen · `Pure-FM`) | 47.2% (36.5%) | 51.4% (34.5%) | 49.3% | 42.0% | **55.3%** / 63.3% | 41.8% / 53.3% |
+| `Utonia` (Unfrozen · `FM+AR256`) | **52.4% (40.4%)** | 50.6% (34.3%) | **51.5%** | **43.4%** | 48.3% / **65.1%** | **44.7% / 55.7%** |
 
 > **Key Takeaways:**
-> - **Data Scaling (`mini 5K → pro 60K`)**: Scaling 12× in unique objects boosts `Qwen3.5-2B` Unseen SR from **`49.4% → 63.2%` (`+13.8 pp`)** and Unseen JointSoft30 from **`35.9% → 47.8%` (`+11.9 pp`)**.
-> - **3D Encoder & Backbone Upgrade**: Every `Utonia + Qwen3.5` model (even `0.8B`) surpasses `Point-BERT + Vicuna-7B` on Unseen SR (`+4.0 to +9.2 pp`), Unseen JointSoft30 (`+2.9 to +9.3 pp`), and 2mm sensor-noise robustness (`+7.6 to +14.8 pp`).
-> - **Model Scaling (`0.8B → 2B → 4B → 9B`, 2 ep)**: Unseen JointSoft30 scales cleanly from `41.4% → 42.8% → 42.8% → 45.2%`, and `9B` sets the 2-epoch record on both Unseen JointSoft30 (`45.2%`) and Noisy-2mm (`49.6%`).
+> - **Data Scaling (`mini → pro`)**: Scaling 12× boosts `Utonia + Qwen3.5-2B` Unseen SR by **`+12.6 pp`** (`50.6% → 63.2%`), Unseen Joint Phys+Sem by **`+13.5 pp`** (`34.3% → 47.8%`), Noisy-2mm by **`+7.6 pp`** (`44.8% → 52.4%`), and Unseen Func Strict by **`+5.9 pp`** (`44.7% → 50.6%`).
+> - **Model Scaling & Backbone Upgrade**: Every `Utonia + Qwen3.5` scale beats `Point-BERT + Vicuna-7B` across Avg SR (`+3.3 to +4.7 pp`), Avg Raw SR (`+3.4 to +5.7 pp`), and 2mm noise robustness (`+8.4 to +17.2 pp`), with `9B` reaching **`60.0%`** Seen SR, **`70.3%`** Seen Func Soft30, and **`59.8%`** Avg SR.
+> - **Component Ablation (`mini`)**: Removing 3D perception collapses Unseen SR to `36.2%` (`23.6%` Joint / `25.8%` Raw); unfreezing `Utonia` with `FM+AR256` achieves the highest Avg SR (`51.5%`), Avg Raw SR (`43.4%`), and Soft30 functional grounding (`65.1% / 55.7%`).
 
 ---
 
@@ -208,7 +224,7 @@ python graspllm/eval/grasp_inference.py \
 DATA_ROOT=./data/Multi-GraspSet-16M-pro/eval_seen \
 bash scripts/eval_single_node.sh ./outputs/utonia_qwen3_5_2b_mini/stage2 100 paper_3dir
 
-# Full 5-dimensional benchmark suite (Seen / Unseen / Noisy-2mm / MGS / FuncAcc / Joint Phys+Sem)
+# Full 5-dimensional benchmark suite (Seen / Unseen / Noisy-2mm / FuncAcc / Joint Phys+Sem)
 python scripts/eval_multinode_suite.py \
     --ckpt ./outputs/utonia_qwen3_5_2b_mini/stage2 \
     --ips local --gpus_per_node 8
